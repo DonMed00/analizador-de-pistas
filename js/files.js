@@ -1,12 +1,13 @@
 // Carpetas y archivos del ordenador.
 export const CAN_WRITE = 'showDirectoryPicker' in window;
 const AUDIO = /\.(mp3|wav|flac|aiff?|m4a|aac|ogg|opus)$/i;
-export const SKIP = ['_Sustituidas', '_Descartadas'];
+import { lang, t } from './i18n.js';
+export const SKIP = ['_Sustituidas', '_Descartadas', '_Replaced', '_Discarded'];
 export async function pickDir(id, mode) {
   if (CAN_WRITE) return { name: '', handle: await window.showDirectoryPicker({ id, mode }) };
   return new Promise(ok => { const i = document.createElement('input'); i.type = 'file'; i.webkitdirectory = true; i.onchange = () => ok({ files: [...i.files] }); i.oncancel = () => ok(null); i.click(); });
 }
-export const dirName = d => !d ? '' : d.handle ? d.handle.name : d.files[0]?.webkitRelativePath.split('/')[0] || 'Carpeta elegida';
+export const dirName = d => !d ? '' : d.handle ? d.handle.name : d.files[0]?.webkitRelativePath.split('/')[0] || t('Carpeta elegida');
 export async function allow(d, mode) { if (!d.handle) return true; const o = { mode }; return await d.handle.queryPermission(o) === 'granted' || await d.handle.requestPermission(o) === 'granted'; }
 export async function listAudio(d, exclude) {
   const out = [];
@@ -32,13 +33,13 @@ async function keep(root, folder, file) {
   for (let i = 2; await has(dir, n); i++) n = `${a} (${i})${b || ''}`;
   await write(await dir.getFileHandle(n, { create: true }), file);
 }
-export async function discard(root, e) { await keep(root, '_Descartadas', await e.file()); await e.parent.removeEntry(e.name); }
+export async function discard(root, e) { await keep(root, lang === 'es' ? '_Descartadas' : '_Discarded', await e.file()); await e.parent.removeEntry(e.name); }
 // Primero guarda la antigua, luego pone la nueva y solo al final quita la descarga
 export async function replace(libRoot, down, old) {
   const nf = await down.file(), of = await old.file(), ext = n => n.match(/\.[^.]*$/)?.[0] || '', same = ext(down.name).toLowerCase() === ext(old.name).toLowerCase();
   const name = same ? old.name : old.name.slice(0, old.name.length - ext(old.name).length) + ext(down.name);
   if (!same && await has(old.parent, name)) throw new Error(`Ya existe «${name}» en esa carpeta.`);
-  await keep(libRoot, '_Sustituidas', of);
+  await keep(libRoot, lang === 'es' ? '_Sustituidas' : '_Replaced', of);
   const h = same ? old.handle : await old.parent.getFileHandle(name, { create: true });
   await write(h, nf);
   if (!same) await old.parent.removeEntry(old.name);
