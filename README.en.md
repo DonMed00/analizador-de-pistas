@@ -13,6 +13,10 @@ Open the page in **Chrome or Edge** on a computer, choose a folder and press “
 
 Reads MP3, WAV, FLAC, AIFF, M4A, OGG and Opus. It does not read WMA and skips files longer than 25 minutes.
 
+## Styles
+
+The “Style” menu only affects BPM: it looks for the tempo within that style’s range. There are ranges for drum and bass, breakbeat, techno, hard techno, house, trance, UK garage, dubstep and hip hop. For mixed folders, leave “Mixed styles”.
+
 ## Reliability
 
 Measured on a drum and bass and breakbeat library:
@@ -21,9 +25,10 @@ Measured on a drum and bass and breakbeat library:
 |---|---|
 | Fake 320s made from 128, 160, 192 and 256 MP3 or 128 AAC | 220 of 220 found, 0 false alarms in 44 |
 | Audio passed through 128 Opus, like YouTube’s | Warns on 183 of 207; also on 10 of 464 unconverted tracks |
-| BPM against rekordbox | 99% (±0.5) |
+| BPM against rekordbox | 99% of 672 tracks (±0.5) |
+| BPM with the “Breakbeat” style | 209 of 209 breakbeats between 110 and 150 BPM |
 | Key against rekordbox | 80% exact |
 
-Test conversions were made with ffmpeg. “Good” means “no signs of conversion”; it is not a guarantee. If a result is doubtful, listen to the track before deleting anything.
+Ranges for the other styles are the usual ones and were not measured. Test conversions were made with ffmpeg. “Good” means “no signs of conversion”; it is not a guarantee. If a result is doubtful, listen to the track before deleting anything.
 
 Third-party components are listed in [LICENCIAS.md](LICENCIAS.md).

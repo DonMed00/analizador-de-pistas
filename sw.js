@@ -1,5 +1,5 @@
 // Permite usar la app sin internet. Con conexión, siempre pide primero la versión más nueva.
-const C = 'analizador-2', A = ['./', 'manifest.webmanifest', 'manifest-en.webmanifest', 'icons/192.png', 'icons/512.png', 'vendor/chromaprint.js', 'vendor/chromaprint.wasm', 'vendor/mpg123.js', ...['app', 'audio', 'engine', 'files', 'i18n', 'info', 'store', 'worker'].map(n => `js/${n}.js`)];
+const C = 'analizador-3', A = ['./', 'manifest.webmanifest', 'manifest-en.webmanifest', 'icons/192.png', 'icons/512.png', 'vendor/chromaprint.js', 'vendor/chromaprint.wasm', 'vendor/mpg123.js', ...['app', 'audio', 'engine', 'files', 'i18n', 'info', 'store', 'worker'].map(n => `js/${n}.js`)];
 addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(A)).then(() => skipWaiting())));
 addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('analizador-') && n !== C).map(n => caches.delete(n)))).then(() => clients.claim())));
 addEventListener('fetch', e => { if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return; e.respondWith(fetch(e.request).then(r => { if (r.ok) { const c = r.clone(); caches.open(C).then(x => x.put(e.request, c)); } return r; }).catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || Response.error()))); });

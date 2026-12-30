@@ -13,6 +13,10 @@ Abre la página en **Chrome o Edge** en un ordenador, elige una carpeta y pulsa 
 
 Lee MP3, WAV, FLAC, AIFF, M4A, OGG y Opus. No lee WMA, y salta los archivos de más de 25 minutos.
 
+## Estilos
+
+El selector «Estilo» solo cambia el BPM: hace que busque el tempo dentro del rango de ese estilo. Hay rangos para drum and bass, breakbeat, techno, hard techno, house, trance, UK garage, dubstep y hip hop. Para carpetas mezcladas, deja «Varios estilos».
+
 ## Fiabilidad
 
 Medida con una biblioteca de drum and bass y breakbeat:
@@ -21,10 +25,11 @@ Medida con una biblioteca de drum and bass y breakbeat:
 |---|---|
 | Falsos 320 hechos desde MP3 de 128, 160, 192 y 256 o AAC de 128 | 220 de 220 detectados, 0 falsas alarmas en 44 |
 | Audio pasado por Opus a 128, como el de YouTube | Avisa en 183 de 207; también en 10 de 464 canciones sin convertir |
-| BPM frente a rekordbox | 99 % (±0,5) |
+| BPM frente a rekordbox | 99 % de 672 pistas (±0,5) |
+| BPM con el estilo «Breakbeat» | 209 de 209 breakbeats entre 110 y 150 BPM |
 | Tonalidad frente a rekordbox | 80 % exacta |
 
-Las conversiones de prueba se hicieron con ffmpeg. «Buena» significa «sin señales de conversión», no es una garantía. Si un resultado es dudoso, escucha la canción antes de borrar nada.
+Los rangos de los demás estilos son los habituales y no se han medido. Las conversiones de prueba se hicieron con ffmpeg. «Buena» significa «sin señales de conversión», no es una garantía. Si un resultado es dudoso, escucha la canción antes de borrar nada.
 
 ## Código
 
