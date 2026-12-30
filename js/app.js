@@ -15,7 +15,7 @@ const fmt = i => { const c = (i.codec || '').toUpperCase(); return LL.includes(i
 function toast(m) { const e = $('#toast'); e.textContent = t(m); e.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => e.style.display = 'none', 4500); }
 function ask(title, html) { return new Promise(ok => { $('#mt').textContent = t(title); $('#mb').innerHTML = html; $('#modal').classList.add('on'); const end = v => { $('#modal').classList.remove('on'); ok(v); }; $('#myes').onclick = () => end(true); $('#mno').onclick = () => end(false); $('#mno').focus(); }); }
 
-$('#bpmr').value = ls.get('bpm', '92-184'); $('#bpmr').onchange = () => ls.set('bpm', $('#bpmr').value);
+$('#bpmr').value = ls.get('bpm', '92-184'); if (!$('#bpmr').value) $('#bpmr').value = '92-184'; $('#bpmr').onchange = () => ls.set('bpm', $('#bpmr').value);
 const range = () => $('#bpmr').value.split('-').map(Number);
 
 /* ---------- pestañas y carpetas ---------- */

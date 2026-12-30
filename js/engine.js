@@ -219,8 +219,9 @@ export function tempo(xIn, lo = 92, hi = 184) {
   const a0 = ac[0] + 1e-9; for (let l = 0; l < maxLag; l++) ac[l] /= a0;
   const at = lag => { const i = Math.floor(lag), f = lag - i; return i + 1 >= maxLag ? 0 : ac[i] * (1 - f) + ac[i + 1] * f; };
   const score = (b, K) => { const lag = fps * 60 / b; let s = 0; for (let k = 1; k <= K; k++) s += at(k * lag) / (1 + 0.15 * (k - 1)); return s; };
-  const sc = new Float64Array(560); for (let i = 0; i < 560; i++) sc[i] = score(60 + i * 0.25, 4);
-  let best = 60 + argmax(sc) * 0.25, opts = [0.5, 1, 2].map(k => k * best).filter(b => b >= lo && b < hi);
+  const narrow = hi < lo * 2, from = narrow ? lo : 60, cands = narrow ? Math.round((hi - lo) * 4) + 1 : 560;   // rango de un estilo: se busca solo dentro
+  const sc = new Float64Array(cands); for (let i = 0; i < cands; i++) sc[i] = score(from + i * 0.25, 4);
+  let best = from + argmax(sc) * 0.25, opts = narrow ? [best] : [0.5, 1, 2].map(k => k * best).filter(b => b >= lo && b < hi);
   if (!opts.length) { let b = best; while (b < lo) b *= 2; while (b >= hi) b /= 2; opts = [b]; }
   best = opts.reduce((a, b) => score(b, 4) > score(a, 4) ? b : a);
   const fs = new Float64Array(60); for (let i = 0; i < 60; i++) fs[i] = score(best - 1.5 + i * 0.05, 16);
