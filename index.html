@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analizador de pistas</title>
+<meta name="description" content="Comprueba la calidad real, el volumen, el BPM y la tonalidad de tu música. Todo se analiza en tu ordenador.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/192.png"><link rel="apple-touch-icon" href="icons/192.png">
+<meta name="theme-color" content="#111111">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#666,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--soft:light-dark(#f4f4f4,#181818);--red:light-dark(#e4002b,#ff3355);--good:light-dark(#0a7d3c,#3ccf7a);--warn:light-dark(#9a6500,#f0b429);--ser:light-dark(#c24a00,#ff8a3d);--bad:light-dark(#c4001f,#ff4d6a);--blue:light-dark(#1d4ed8,#7aa2ff)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;font-weight:800;line-height:1.1;margin:0}
+.wrap{max-width:1400px;margin:0 auto;padding:0 20px}
+button,input,select{font:inherit;color:inherit}
+button{min-height:40px;padding:0 16px;border:2px solid var(--ink);background:var(--bg);font-weight:600;cursor:pointer;border-radius:3px}
+button.pri{background:var(--red);border-color:var(--red);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button.sm{min-height:32px;padding:0 10px;font-size:13px;border-width:1.5px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+select{min-height:40px;border:2px solid var(--line);background:var(--bg);border-radius:3px;padding:0 8px}
+.scroll{overflow-x:auto}
+a{color:inherit;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{border-top:8px solid var(--ink);padding:18px 0 0}
+header.wrap{padding-top:16px}
+@media(max-width:600px){nav button{padding:4px 8px;font-size:15px}}
+header .row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+header h1{font-size:34px}
+nav{display:flex;gap:4px;margin-top:16px;border-bottom:2px solid var(--ink)}
+nav button{border:0;border-radius:0;background:none;padding:0 18px;min-height:46px;font-size:16px;color:var(--mut)}
+nav button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -4px 0 var(--red)}
+.priv{margin:4px 0 0;color:var(--mut)}
+[hidden]{display:none!important}
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 8px}
+.path{flex:1 1 300px;min-height:40px;display:flex;align-items:center;padding:0 12px;border:2px dashed var(--line);border-radius:3px;color:var(--mut);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.path.set{border-style:solid;color:var(--ink)}
+.lab{font-weight:700;min-width:90px}
+.prog{display:none;gap:6px;margin:12px 0}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .2s}
+.now{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:2px;background:var(--line);border:2px solid var(--line);margin:16px 0 12px}
+.sum button{border:0;border-radius:0;background:var(--bg);text-align:left;padding:10px 14px;min-height:auto;display:grid;gap:0;font-weight:400}
+.sum button[aria-pressed=true]{background:var(--soft);box-shadow:inset 0 -4px 0 var(--red)}
+.sum b{font-family:"Segoe UI Variable Display","Segoe UI",sans-serif;font-weight:800;font-size:28px;line-height:1.1}
+.sum span{font-size:13px;color:var(--mut)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.tools input{flex:1 1 220px;min-height:40px;padding:0 12px;border:2px solid var(--line);background:var(--bg);border-radius:3px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;font-size:12px;color:var(--mut);border-bottom:2px solid var(--ink);padding:7px 8px;white-space:nowrap;cursor:pointer;user-select:none;position:sticky;top:0;background:var(--bg)}
+th[aria-sort=ascending]::after{content:" ↑"}th[aria-sort=descending]::after{content:" ↓"}
+td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr.click{cursor:pointer}tbody tr.click:hover,tbody tr.sel{background:var(--soft)}
+.st{display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
+.st i{width:10px;height:10px;border-radius:50%;flex:none}
+.conf{display:block;font-size:12px;color:var(--mut);font-weight:400}
+.fn{font-weight:600;overflow-wrap:anywhere}.fd{font-size:12px;color:var(--mut);overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:11px;font-weight:600;border:1px solid currentColor;border-radius:2px;padding:0 5px;margin:1px 3px 1px 0;white-space:nowrap}
+.cam{font-weight:700}
+.intro{color:var(--mut);margin:12px 0 0;max-width:80ch}
+.empty{color:var(--mut);padding:24px 0}
+.v-mejor{color:var(--good)}.v-peor{color:var(--bad)}.v-igual{color:var(--mut)}.v-nueva{color:var(--blue)}.v-dudosa{color:var(--warn)}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.done{font-weight:600;color:var(--mut)}
+
+#det{position:fixed;inset:auto 0 0 0;background:var(--bg);border-top:4px solid var(--ink);box-shadow:0 -10px 30px rgb(0 0 0/.25);padding:14px 0 18px;transform:translateY(105%);transition:transform .2s;z-index:5;max-height:78vh;overflow:auto}
+#det.on{transform:none}
+body:has(#det.on) main{padding-bottom:520px}
+#det .top{display:flex;gap:12px;align-items:start;justify-content:space-between}
+#det h2{font-size:20px;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--mut);margin:6px 0 10px}
+.meta b{color:var(--ink)}
+.spec{position:relative;background:#000;border-radius:3px;overflow:hidden}
+.spec img{display:block;width:100%;height:260px;image-rendering:auto}
+.spec .ax{position:absolute;left:6px;font-size:11px;color:#ddd;text-shadow:0 0 3px #000}
+.spec .cutl{position:absolute;left:0;right:0;border-top:2px dashed #fff;opacity:.8}
+.spec .cutl span{position:absolute;right:8px;top:-20px;font-size:12px;color:#fff;font-weight:600;text-shadow:0 0 3px #000}
+#daud{width:100%;margin-top:10px;height:40px}
+#dwhy{margin:10px 0 0;font-size:15px}
+
+#modal{position:fixed;inset:0;background:rgb(0 0 0/.5);display:none;align-items:center;justify-content:center;z-index:9;padding:16px}
+#modal.on{display:flex}
+#modal .box{background:var(--bg);max-width:560px;width:100%;border-radius:4px;padding:22px;border-top:6px solid var(--red)}
+#modal h3{font-size:20px;margin-bottom:10px}
+#modal p{margin:0 0 10px;overflow-wrap:anywhere}
+#modal .btns{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:4px;font-weight:600;display:none;z-index:10;max-width:90vw}
+.help{border-top:2px solid var(--ink);margin-top:30px;padding:18px 0 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px 28px}
+.help h3{font-size:15px;margin-bottom:4px}.help p{margin:0;color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="row">
+    <div><h1>Analizador de pistas</h1><p class="priv">Tu música no se sube a ningún sitio: todo se analiza en tu ordenador.</p></div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <button id="inst" class="sm" hidden>Instalar</button><label for="bpmr" style="font-size:13px;color:var(--mut)">Rango de BPM</label>
+      <select id="bpmr">
+        <option value="92-184">92–184 (DnB, recomendado)</option>
+        <option value="88-176">88–176</option>
+        <option value="120-200">120–200</option>
+        <option value="70-140">70–140 (hip hop, dubstep)</option>
+      </select>
+    </div>
+  </div>
+  <nav role="tablist">
+    <button role="tab" id="t-scan" aria-selected="true">Analizar carpeta</button>
+    <button role="tab" id="t-cmp" aria-selected="false">Comparar descargas</button>
+  </nav>
+</header>
+
+<main class="wrap">
+<section id="p-scan">
+  <div class="pick">
+    <span class="lab">Carpeta</span>
+    <div class="path" id="s-path">Ninguna carpeta elegida</div>
+    <button id="s-pick">Elegir carpeta…</button>
+    <button class="pri" id="s-go" disabled>Analizar</button>
+  </div>
+  <div class="prog" id="s-prog"><div class="bar"><i></i></div><div style="display:flex;gap:10px;align-items:center;justify-content:space-between"><div class="now"></div><button class="sm stop">Parar</button></div></div>
+  <div id="s-res" hidden>
+    <div class="sum" id="s-sum"></div>
+    <div class="tools">
+      <input id="s-q" type="search" placeholder="Buscar por nombre o carpeta…">
+      <button id="s-csv" type="button">Exportar CSV</button>
+    </div>
+    <div class="scroll"><table id="s-tbl"><thead><tr>
+      <th data-k="lvl">Calidad</th><th data-k="name">Archivo</th><th data-k="cut" class="n">Corte kHz</th><th data-k="fmt">Formato</th><th data-k="lufs" class="n">LUFS</th><th data-k="true_peak" class="n">Pico real</th><th data-k="bpm" class="n">BPM</th><th data-k="camn">Key</th><th data-k="duration" class="n">Duración</th><th data-k="nflags">Avisos</th>
+    </tr></thead><tbody></tbody></table></div>
+    <p class="empty" id="s-empty" hidden>Ninguna pista coincide con el filtro.</p>
+  </div>
+</section>
+
+<section id="p-cmp" hidden>
+  <p class="intro">Elige tu biblioteca y la carpeta con las descargas nuevas. Cada descarga se reconoce por cómo suena, no por el nombre, y te dice si es mejor que la que ya tienes. Lo que sustituyas o descartes se guarda en las carpetas «_Sustituidas» y «_Descartadas».</p>
+  <p class="intro">Si tus descargas están sueltas en la misma carpeta que contiene tu biblioteca, elige esa carpeta en los dos sitios: las sueltas serán las descargas y las subcarpetas, la biblioteca.</p>
+  <p id="c-no" class="intro" hidden><b>Este navegador no permite cambiar archivos.</b> Para comparar descargas, abre esta página en Chrome o Edge en un ordenador.</p>
+  <div class="pick"><span class="lab">Biblioteca</span><div class="path" id="c-lib">Ninguna carpeta elegida</div><button id="c-pick-lib">Elegir…</button></div>
+  <div class="pick" style="margin-top:0"><span class="lab">Descargas</span><div class="path" id="c-dl">Ninguna carpeta elegida</div><button id="c-pick-dl">Elegir…</button><button class="pri" id="c-go" disabled>Comparar</button></div>
+  <div class="prog" id="c-prog"><div class="bar"><i></i></div><div style="display:flex;gap:10px;align-items:center;justify-content:space-between"><div class="now"></div><button class="sm stop">Parar</button></div></div>
+  <div id="c-res" hidden>
+    <div class="sum" id="c-sum"></div>
+    <div class="tools"><button id="c-csv" type="button">Exportar CSV</button></div>
+    <div class="scroll"><table id="c-tbl"><thead><tr><th>Veredicto</th><th>Descarga</th><th>Coincide con</th><th>Calidad nueva → actual</th><th>Acciones</th></tr></thead><tbody></tbody></table></div>
+    <p class="empty" id="c-empty" hidden>No hay descargas que mostrar.</p>
+  </div>
+</section>
+
+<section class="help">
+  <div><h3>Calidad</h3><p>Mira hasta dónde llegan los agudos en toda la canción y si se cortan de golpe. <b style="color:var(--good)">Buena</b> desde 19,5 kHz · <b style="color:var(--warn)">Casi</b> 18,2–19,5 · <b style="color:var(--ser)">Regular</b> 17–18,2 · <b style="color:var(--bad)">Mala</b> menos de 17.</p></div>
+  <div><h3>Lo que no detecta</h3><p>«Buena» quiere decir «sin señales de conversión», no es una garantía. El audio sacado de YouTube suele llegar a 20 kHz: el aviso «Posible YouTube» caza la mayoría en las pruebas, pero se le escapan algunas y a veces señala canciones buenas. Escucha las dudosas antes de borrar nada.</p></div>
+  <div><h3>Volumen</h3><p>LUFS es el volumen medio: cuanto más cerca de 0, más fuerte. Avisa si una pista está 4 dB o más por debajo de la mediana de la carpeta.</p></div>
+  <div><h3>BPM y tonalidad</h3><p>Probados con 672 pistas, casi todas de drum and bass y breakbeat: el BPM coincidió con rekordbox en el 99 % y la tonalidad en el 80 %. Para el beatgrid, usa rekordbox.</p></div>
+  <div><h3>Si no te deja elegir una carpeta</h3><p>Chrome y Edge no dan acceso a Descargas, Documentos o al disco entero. Elige una subcarpeta, por ejemplo Descargas\Música.</p></div>
+</section>
+</main>
+
+<div id="det" role="dialog" aria-label="Detalle de la pista">
+  <div class="wrap">
+    <div class="top"><h2 id="dt"></h2><div style="display:flex;gap:8px;flex:none"><button class="sm" id="dx">Cerrar</button></div></div>
+    <div class="meta" id="dm"></div>
+    <div class="spec" id="dspec"><img id="dimg" alt="Espectrograma de la pista"><span class="ax" style="top:4px">22 kHz</span><span class="ax" style="top:calc(50% - 8px)">11 kHz</span><span class="ax" style="bottom:4px">0 Hz</span><div class="cutl" id="dcut"><span></span></div></div>
+    <audio id="daud" controls preload="none"></audio><p id="dwhy"></p>
+    <div class="meta" id="dm2"></div>
+  </div>
+</div>
+
+<div id="modal" role="dialog" aria-modal="true"><div class="box"><h3 id="mt"></h3><div id="mb"></div><div class="btns"><button id="mno">Cancelar</button><button class="pri" id="myes">Confirmar</button></div></div></div>
+<div id="toast" role="status"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
