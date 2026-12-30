@@ -98,8 +98,8 @@ body:has(#det.on) main{padding-bottom:520px}
   <div class="row">
     <div><h1>Analizador de pistas</h1><p class="priv">Tu música no se sube a ningún sitio: todo se analiza en tu ordenador.</p></div>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-      <button id="inst" class="sm" hidden>Instalar</button><label for="bpmr" style="font-size:13px;color:var(--mut)">Rango de BPM</label>
-      <select id="bpmr">
+      <select id="lang" aria-label="Idioma / Language"><option value="es">Español</option><option value="en">English</option></select><button id="inst" class="sm" title="Crea un acceso directo y abre la app en su propia ventana, también sin internet" hidden>Instalar</button><label for="bpmr" style="font-size:13px;color:var(--mut)">Rango de BPM</label>
+      <select id="bpmr" title="Decide entre un tempo y su mitad o su doble, por ejemplo 87 o 174">
         <option value="92-184">92–184 (DnB, recomendado)</option>
         <option value="88-176">88–176</option>
         <option value="120-200">120–200</option>
@@ -154,7 +154,7 @@ body:has(#det.on) main{padding-bottom:520px}
   <div><h3>Calidad</h3><p>Mira hasta dónde llegan los agudos en toda la canción y si se cortan de golpe. <b style="color:var(--good)">Buena</b> desde 19,5 kHz · <b style="color:var(--warn)">Casi</b> 18,2–19,5 · <b style="color:var(--ser)">Regular</b> 17–18,2 · <b style="color:var(--bad)">Mala</b> menos de 17.</p></div>
   <div><h3>Lo que no detecta</h3><p>«Buena» quiere decir «sin señales de conversión», no es una garantía. El audio sacado de YouTube suele llegar a 20 kHz: el aviso «Posible YouTube» caza la mayoría en las pruebas, pero se le escapan algunas y a veces señala canciones buenas. Escucha las dudosas antes de borrar nada.</p></div>
   <div><h3>Volumen</h3><p>LUFS es el volumen medio: cuanto más cerca de 0, más fuerte. Avisa si una pista está 4 dB o más por debajo de la mediana de la carpeta.</p></div>
-  <div><h3>BPM y tonalidad</h3><p>Probados con 672 pistas, casi todas de drum and bass y breakbeat: el BPM coincidió con rekordbox en el 99 % y la tonalidad en el 80 %. Para el beatgrid, usa rekordbox.</p></div>
+  <div><h3>BPM y tonalidad</h3><p>Probados con 672 pistas, casi todas de drum and bass y breakbeat: el BPM coincidió con rekordbox en el 99 % y la tonalidad en el 80 %. Para el beatgrid, usa rekordbox. El rango de BPM decide entre un tempo y su mitad o su doble: con 92–184, un tema de DnB sale a 174 y no a 87.</p></div>
   <div><h3>Si no te deja elegir una carpeta</h3><p>Chrome y Edge no dan acceso a Descargas, Documentos o al disco entero. Elige una subcarpeta, por ejemplo Descargas\Música.</p></div>
 </section>
 </main>

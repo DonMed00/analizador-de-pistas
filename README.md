@@ -1,5 +1,7 @@
 # Analizador de pistas
 
+[English](README.en.md) · **Abrir la app: https://donmed00.github.io/analizador-de-pistas/**
+
 App web para DJ que comprueba la calidad real de tu música. Funciona en el navegador: **las canciones no se suben a ningún sitio**, todo se analiza en tu ordenador.
 
 - **Analizar carpeta:** calidad real (detecta falsos 320 y WAV/FLAC hechos desde un MP3), volumen en LUFS, pico real, BPM, tonalidad Camelot y espectrograma.
