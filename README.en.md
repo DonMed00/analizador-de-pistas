@@ -13,6 +13,10 @@ Open the page in **Chrome or Edge** on a computer, choose a folder and press “
 
 Reads MP3, WAV, FLAC, AIFF, M4A, OGG and Opus. It does not read WMA and skips files longer than 25 minutes.
 
+## Windows app
+
+[Download the latest version](https://github.com/donmed00/analizador-de-pistas/releases/latest) (in Spanish and English). It analyzes your music, compares downloads and can also look for a better version of poor-sounding tracks on Soulseek. That part needs [slskd](https://github.com/slskd/slskd) and a Soulseek account. Use it with music you have the right to download. This project is not affiliated with Soulseek or slskd.
+
 ## Styles
 
 The “Style” menu only affects BPM: it looks for the tempo within that style’s range. There are ranges for drum and bass, breakbeat, techno, hard techno, house, trance, UK garage, dubstep and hip hop. For mixed folders, leave “Mixed styles”.

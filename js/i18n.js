@@ -31,6 +31,8 @@ const EN = {
   'Pista demasiado corta para analizarla.': 'The track is too short to analyze.', 'Demasiado corta': 'Too short', 'Demasiado larga': 'Too long', 'Corte suave (dudoso)': 'Soft cutoff (doubtful)', 'Transcodificado': 'Transcoded', 'Sin pérdida falso': 'Fake lossless', 'Falso 320': 'Fake 320', 'Posible falso 320': 'Possible fake 320', 'Posible YouTube': 'Possible YouTube', 'Fragmento': 'Clip', 'Archivo incompleto': 'Incomplete file',
   'No se puede leer este archivo: está dañado o usa un formato que el navegador no admite.': 'This file cannot be read: it is damaged or in a format the browser does not support.', 'No se ha podido analizar este archivo.': 'This file could not be analyzed.',
   'Confianza': 'Confidence', 'Corte kHz ': 'Cutoff kHz', 'Pico real dBTP': 'True peak dBTP', 'Motivo': 'Reason', 'Resultado': 'Result', 'Calidad descarga': 'Download quality', 'Corte descarga': 'Download cutoff', 'Calidad actual': 'Current quality', 'Corte actual': 'Current cutoff', 'Parecido %': 'Similarity %', 'Estado': 'Status', 'Notas': 'Notes',
+  'Programa para Windows': 'Windows app', 'Descargar para Windows': 'Download for Windows',
+  'Analiza tu música, compara descargas y, además, puede buscar en Soulseek una versión mejor de tus canciones. Comprueba que es la misma y que la calidad es real antes de que tú la sustituyas. Úsalo con música que tengas derecho a descargar.': 'Analyzes your music, compares downloads and can also look for a better version of your tracks on Soulseek. It checks that it is the same track and that the quality is real before you replace yours. Use it with music you have the right to download.',
   'Español': 'Español',
 };
 // Frases con datos dentro

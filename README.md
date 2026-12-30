@@ -17,6 +17,10 @@ Lee MP3, WAV, FLAC, AIFF, M4A, OGG y Opus. No lee WMA, y salta los archivos de m
 
 El selector «Estilo» solo cambia el BPM: hace que busque el tempo dentro del rango de ese estilo. Hay rangos para drum and bass, breakbeat, techno, hard techno, house, trance, UK garage, dubstep y hip hop. Para carpetas mezcladas, deja «Varios estilos».
 
+## Programa para Windows
+
+[Descargar la última versión](https://github.com/donmed00/analizador-de-pistas/releases/latest). Analiza tu música, compara descargas y, además, puede buscar en Soulseek una versión mejor de las canciones que suenan mal. Para eso necesita [slskd](https://github.com/slskd/slskd) y una cuenta de Soulseek; los pasos están en `LEEME.txt`. Úsalo con música que tengas derecho a descargar. Este proyecto no es oficial de Soulseek ni de slskd.
+
 ## Fiabilidad
 
 Medida con una biblioteca de drum and bass y breakbeat:
